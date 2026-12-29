@@ -45,6 +45,8 @@ LangString SO_64 ${LANG_ENGLISH} "Inboxide needs 64-bit Windows."
 LangString SO_64 ${LANG_PORTUGUESE} "O Inboxide precisa do Windows de 64 bits."
 LangString FALTA_WEBVIEW2 ${LANG_ENGLISH} "Inboxide needs the Microsoft WebView2 Runtime, which is not installed. Open the download page?"
 LangString FALTA_WEBVIEW2 ${LANG_PORTUGUESE} "O Inboxide precisa do Microsoft WebView2 Runtime, que não está instalado. Abrir a página de transferência?"
+LangString AINDA_ABERTO ${LANG_ENGLISH} "Inboxide is still open. Right-click its icon next to the clock, choose Exit, and try again."
+LangString AINDA_ABERTO ${LANG_PORTUGUESE} "O Inboxide ainda está aberto. Clique com o botão direito no ícone, junto ao relógio, escolha Sair e tente de novo."
 
 Function .onInit
   ${IfNot} ${RunningX64}
@@ -87,10 +89,13 @@ SectionEnd
 ; As definições, em %APPDATA%\inboxide, ficam para uma instalação futura.
 Section "Uninstall"
   ; A aplicação pode estar na bandeja, sem janela, e o Windows não apaga um .exe em uso.
-  nsExec::Exec 'taskkill /F /IM inboxide.exe'
-  Pop $0
-  Sleep 500
+  apagar:
+  ClearErrors
   Delete "$INSTDIR\inboxide.exe"
+  ${If} ${Errors}
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(AINDA_ABERTO)" /SD IDCANCEL IDRETRY apagar
+    Abort
+  ${EndIf}
   Delete "$INSTDIR\LICENSE.txt"
   Delete "$INSTDIR\THIRD-PARTY-LICENSES.html"
   Delete "$INSTDIR\uninstall.exe"
