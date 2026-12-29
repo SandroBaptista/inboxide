@@ -1,0 +1,92 @@
+# Cria o instalador e a versão portable para Windows.
+# - Uma tag como v0.1.0 publica os dois numa Release.
+# - "Run workflow", no separador Actions, só os cria, para experimentar.
+name: Publicar
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  ALVO: x86_64-pc-windows-msvc
+
+jobs:
+  windows:
+    runs-on: windows-2022 # Esta imagem já traz o NSIS.
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Confirmar a versão
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $versao = (cargo metadata --no-deps --locked --format-version 1 | ConvertFrom-Json).packages[0].version
+          if ($env:GITHUB_REF_TYPE -eq "tag" -and $env:GITHUB_REF_NAME -ne "v$versao") {
+            throw "A tag é $env:GITHUB_REF_NAME, mas o Cargo.toml tem a versão $versao."
+          }
+          "VERSAO=$versao" >> $env:GITHUB_ENV
+
+      - name: Correr os testes
+        run: cargo test --locked --target $env:ALVO
+
+      - name: Compilar
+        env:
+          # Sem isto, o .exe precisa do Visual C++ Redistributable.
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: cargo build --release --locked --target $env:ALVO
+
+      - name: Juntar as licenças das dependências
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $nome = "cargo-about-0.9.3-x86_64-pc-windows-msvc"
+          $ficheiro = "$env:RUNNER_TEMP\about.tar.gz"
+          Invoke-WebRequest "https://github.com/EmbarkStudios/cargo-about/releases/download/0.9.3/$nome.tar.gz" -OutFile $ficheiro
+          if ((Get-FileHash $ficheiro).Hash -ne "9e2942533ef1c592c4a70bdb384cae1550a3f5fc9ae40379b6662e3d2f16fe02") {
+            throw "O cargo-about transferido não é o esperado."
+          }
+          tar -xzf $ficheiro -C $env:RUNNER_TEMP
+          New-Item -ItemType Directory pacote, saida | Out-Null
+          & "$env:RUNNER_TEMP\$nome\cargo-about.exe" generate -c instalador/about.toml --locked --fail -o pacote/THIRD-PARTY-LICENSES.html instalador/licencas.hbs
+
+      - name: Criar o portable e o instalador
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          Copy-Item "target\$env:ALVO\release\inboxide.exe" pacote
+          Copy-Item LICENSE pacote\LICENSE.txt
+          Compress-Archive pacote\* saida\Inboxide-portable.zip
+          & "${env:ProgramFiles(x86)}\NSIS\makensis.exe" -V2 -WX -INPUTCHARSET UTF8 "-DVERSAO=$env:VERSAO" "-DORIGEM=$PWD\pacote" "-DSAIDA=$PWD\saida\Inboxide-Setup.exe" instalador\inboxide.nsi
+
+      - name: Instalar e desinstalar
+        run: |
+          $pasta = "$env:LOCALAPPDATA\Programs\Inboxide"
+          $atalho = "$([Environment]::GetFolderPath('Programs'))\Inboxide.lnk"
+          Start-Process saida\Inboxide-Setup.exe /S -Wait
+          foreach ($f in "$pasta\inboxide.exe", "$pasta\uninstall.exe", $atalho) {
+            if (-not (Test-Path $f)) { throw "O instalador não criou $f" }
+          }
+          # Com _?= o desinstalador corre no lugar, e o -Wait espera por ele.
+          Start-Process "$pasta\uninstall.exe" "/S _?=$pasta" -Wait
+          foreach ($f in "$pasta\inboxide.exe", $atalho) {
+            if (Test-Path $f) { throw "O desinstalador deixou $f" }
+          }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Inboxide-windows
+          path: saida/*
+          if-no-files-found: error
+
+      - name: Publicar a Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME saida/Inboxide-Setup.exe saida/Inboxide-portable.zip --repo $env:GITHUB_REPOSITORY --verify-tag --generate-notes --title "Inboxide $env:VERSAO"
