@@ -20,10 +20,10 @@ As mensagens ficam só em memória e o servidor só aceita ligações do própri
 
 Para Windows de 64 bits:
 
-- **[Instalador](https://github.com/UTILIZADOR/inboxide/releases/latest/download/Inboxide-Setup.exe)**: cria um atalho no menu Iniciar e um desinstalador. Não precisa de permissões de administrador.
-- **[Portable](https://github.com/UTILIZADOR/inboxide/releases/latest/download/Inboxide-portable.zip)**: extraia o ficheiro ZIP e abra o `inboxide.exe`.
+- **[Instalador](https://github.com/SandroBaptista/inboxide/releases/latest/download/Inboxide-Setup.exe)**: cria um atalho no menu Iniciar e um desinstalador. Não precisa de permissões de administrador.
+- **[Portable](https://github.com/SandroBaptista/inboxide/releases/latest/download/Inboxide-portable.zip)**: extraia o ficheiro ZIP e abra o `inboxide.exe`.
 
-A [página das versões](https://github.com/UTILIZADOR/inboxide/releases/latest) mostra as alterações. Os ficheiros não têm assinatura digital, por isso o Windows pode mostrar um aviso do SmartScreen.
+A [página das versões](https://github.com/SandroBaptista/inboxide/releases/latest) mostra as alterações. Os ficheiros não têm assinatura digital, por isso o Windows pode mostrar um aviso do SmartScreen.
 
 ## Compilar
 

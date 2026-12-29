@@ -21,10 +21,10 @@ Messages are kept in memory only, and the server accepts connections only from t
 
 For 64-bit Windows:
 
-- **[Installer](https://github.com/UTILIZADOR/inboxide/releases/latest/download/Inboxide-Setup.exe)**: adds a Start menu shortcut and an uninstaller. It does not need administrator rights.
-- **[Portable](https://github.com/UTILIZADOR/inboxide/releases/latest/download/Inboxide-portable.zip)**: extract the ZIP file and open `inboxide.exe`.
+- **[Installer](https://github.com/SandroBaptista/inboxide/releases/latest/download/Inboxide-Setup.exe)**: adds a Start menu shortcut and an uninstaller. It does not need administrator rights.
+- **[Portable](https://github.com/SandroBaptista/inboxide/releases/latest/download/Inboxide-portable.zip)**: extract the ZIP file and open `inboxide.exe`.
 
-The [releases page](https://github.com/UTILIZADOR/inboxide/releases/latest) lists the changes. The files are not digitally signed, so Windows may show a SmartScreen warning.
+The [releases page](https://github.com/SandroBaptista/inboxide/releases/latest) lists the changes. The files are not digitally signed, so Windows may show a SmartScreen warning.
 
 ## Build
 
