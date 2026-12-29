@@ -1,0 +1,238 @@
+/* Entrada do Tailwind. O `dx serve` gera assets/tailwind.css a partir deste ficheiro.
+   As variáveis de tema vêm de https://github.com/rust-ui/ui (licença MIT). */
+@import "tailwindcss" source(none);
+@source "./src/**/*.rs";
+
+/* O tema é a classe da raiz da janela: `light`, `dark` ou `sistema`. */
+@custom-variant dark {
+  &:is(.dark *) { @slot; }
+  @media (prefers-color-scheme: dark) { &:is(.sistema *) { @slot; } }
+}
+.light { color-scheme: light; }
+.dark { color-scheme: dark; }
+.sistema { color-scheme: light dark; }
+
+/* Cada `light-dark(claro, escuro)` segue o color-scheme da raiz. */
+:root {
+  --bottom__nav__height: 4rem;
+  --radius: 0.625rem;
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Mono', Consolas, ui-monospace, monospace;
+  --background: light-dark(oklch(1 0 0), oklch(0.145 0 0));
+  --foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
+  --card: light-dark(oklch(1 0 0), oklch(0.185 0 0));
+  --card-foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
+  --popover: light-dark(oklch(0.985 0 0), oklch(0.185 0 0));
+  --popover-foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
+  --primary: light-dark(oklch(0.205 0 0), oklch(0.922 0 0));
+  --primary-foreground: light-dark(oklch(0.985 0 0), oklch(0.205 0 0));
+  --primary-light: oklch(0.95 0 0);
+  --primary-dark: oklch(0.145 0 0);
+  --secondary: light-dark(oklch(0.92 0 0), oklch(0.269 0 0));
+  --secondary-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
+  --muted: light-dark(oklch(0.985 0 0), oklch(0.225 0 0));
+  --muted-foreground: light-dark(oklch(0.556 0 0), oklch(0.708 0 0));
+  --accent: light-dark(oklch(0.97 0 0), oklch(0.269 0 0));
+  --accent-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
+  --destructive: light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216));
+  --destructive-light: oklch(0.95 0.08 27.325);
+  --destructive-dark: oklch(0.35 0.245 27.325);
+  --border: light-dark(oklch(0.922 0 0), oklch(0.3 0 0));
+  --input: light-dark(oklch(0.922 0 0), oklch(0.35 0 0));
+  --ring: light-dark(oklch(0.708 0 0), oklch(0.556 0 0));
+  --chart-1: oklch(0.809 0.105 251.813);
+  --chart-2: oklch(0.623 0.214 259.815);
+  --chart-3: oklch(0.546 0.245 262.881);
+  --chart-4: oklch(0.488 0.243 264.376);
+  --chart-5: oklch(0.424 0.199 265.638);
+  --chart-primary: oklch(0.809 0.105 251.813);
+  --chart-muted: oklch(0.708 0 0);
+  --chart-grid: oklch(0.9 0 0);
+  --chart-1-rgb: 147, 197, 253;
+  --chart-2-rgb: 59, 130, 246;
+  --sidenav: light-dark(oklch(0.985 0 0), oklch(0.185 0 0));
+  --sidenav-foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
+  --sidenav-primary: oklch(0.205 0 0);
+  --sidenav-primary-foreground: oklch(0.985 0 0);
+  --sidenav-accent: light-dark(oklch(0.94 0 0), oklch(0.269 0 0));
+  --sidenav-accent-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
+  --sidenav-border: light-dark(oklch(0.922 0 0), oklch(0.3 0 0));
+  --sidenav-ring: light-dark(oklch(0.708 0 0), oklch(0.556 0 0));
+  --selection: oklch(0.65 0.16 55);
+  --selection-foreground: oklch(1 0 0);
+
+  /* * Added myself. */
+  --success: light-dark(oklch(0.65 0.16 145), oklch(0.7 0.16 145));
+  --success-foreground: oklch(0.985 0 0);
+  --success-light: light-dark(oklch(0.95 0.08 145), oklch(0.32 0.07 145));
+  --success-dark: light-dark(oklch(0.35 0.16 145), oklch(0.92 0.08 145));
+  --warning: oklch(0.65 0.16 55);
+  --warning-foreground: oklch(0.985 0 0);
+  --warning-light: light-dark(oklch(0.95 0.08 55), oklch(0.3 0.06 55));
+  --warning-dark: light-dark(oklch(0.35 0.16 55), oklch(0.9 0.08 55));
+  --info: light-dark(oklch(0.55 0.18 250), oklch(0.7 0.14 250));
+  --info-foreground: oklch(0.985 0 0);
+  --info-light: light-dark(oklch(0.95 0.08 250), oklch(0.3 0.06 250));
+  --info-dark: light-dark(oklch(0.35 0.18 250), oklch(0.9 0.08 250));
+  --slider-track: oklch(0.9 0 0);
+  --surface: light-dark(oklch(0.98 0 0), oklch(0.205 0 0));
+  --surface-foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
+}
+
+/* Tom base: os cinzentos do Tailwind. O `neutral` mantém os valores do rust/ui, em :root. */
+[data-tom=neutral] { --tom-50: var(--color-neutral-50); --tom-100: var(--color-neutral-100); --tom-200: var(--color-neutral-200); --tom-300: var(--color-neutral-300); --tom-400: var(--color-neutral-400); --tom-500: var(--color-neutral-500); --tom-700: var(--color-neutral-700); --tom-800: var(--color-neutral-800); --tom-900: var(--color-neutral-900); --tom-950: var(--color-neutral-950); }
+[data-tom=slate] { --tom-50: var(--color-slate-50); --tom-100: var(--color-slate-100); --tom-200: var(--color-slate-200); --tom-300: var(--color-slate-300); --tom-400: var(--color-slate-400); --tom-500: var(--color-slate-500); --tom-700: var(--color-slate-700); --tom-800: var(--color-slate-800); --tom-900: var(--color-slate-900); --tom-950: var(--color-slate-950); }
+[data-tom=gray] { --tom-50: var(--color-gray-50); --tom-100: var(--color-gray-100); --tom-200: var(--color-gray-200); --tom-300: var(--color-gray-300); --tom-400: var(--color-gray-400); --tom-500: var(--color-gray-500); --tom-700: var(--color-gray-700); --tom-800: var(--color-gray-800); --tom-900: var(--color-gray-900); --tom-950: var(--color-gray-950); }
+[data-tom=zinc] { --tom-50: var(--color-zinc-50); --tom-100: var(--color-zinc-100); --tom-200: var(--color-zinc-200); --tom-300: var(--color-zinc-300); --tom-400: var(--color-zinc-400); --tom-500: var(--color-zinc-500); --tom-700: var(--color-zinc-700); --tom-800: var(--color-zinc-800); --tom-900: var(--color-zinc-900); --tom-950: var(--color-zinc-950); }
+[data-tom=stone] { --tom-50: var(--color-stone-50); --tom-100: var(--color-stone-100); --tom-200: var(--color-stone-200); --tom-300: var(--color-stone-300); --tom-400: var(--color-stone-400); --tom-500: var(--color-stone-500); --tom-700: var(--color-stone-700); --tom-800: var(--color-stone-800); --tom-900: var(--color-stone-900); --tom-950: var(--color-stone-950); }
+[data-tom=mauve] { --tom-50: var(--color-mauve-50); --tom-100: var(--color-mauve-100); --tom-200: var(--color-mauve-200); --tom-300: var(--color-mauve-300); --tom-400: var(--color-mauve-400); --tom-500: var(--color-mauve-500); --tom-700: var(--color-mauve-700); --tom-800: var(--color-mauve-800); --tom-900: var(--color-mauve-900); --tom-950: var(--color-mauve-950); }
+[data-tom=olive] { --tom-50: var(--color-olive-50); --tom-100: var(--color-olive-100); --tom-200: var(--color-olive-200); --tom-300: var(--color-olive-300); --tom-400: var(--color-olive-400); --tom-500: var(--color-olive-500); --tom-700: var(--color-olive-700); --tom-800: var(--color-olive-800); --tom-900: var(--color-olive-900); --tom-950: var(--color-olive-950); }
+[data-tom=mist] { --tom-50: var(--color-mist-50); --tom-100: var(--color-mist-100); --tom-200: var(--color-mist-200); --tom-300: var(--color-mist-300); --tom-400: var(--color-mist-400); --tom-500: var(--color-mist-500); --tom-700: var(--color-mist-700); --tom-800: var(--color-mist-800); --tom-900: var(--color-mist-900); --tom-950: var(--color-mist-950); }
+[data-tom=taupe] { --tom-50: var(--color-taupe-50); --tom-100: var(--color-taupe-100); --tom-200: var(--color-taupe-200); --tom-300: var(--color-taupe-300); --tom-400: var(--color-taupe-400); --tom-500: var(--color-taupe-500); --tom-700: var(--color-taupe-700); --tom-800: var(--color-taupe-800); --tom-900: var(--color-taupe-900); --tom-950: var(--color-taupe-950); }
+[data-tom] { --amostra: var(--tom-500); }
+[data-tom]:not([data-tom=neutral]) {
+  --background: light-dark(white, var(--tom-950));
+  --foreground: light-dark(var(--tom-950), var(--tom-50));
+  --card: light-dark(white, var(--tom-900));
+  --card-foreground: var(--foreground);
+  --popover: light-dark(white, var(--tom-900));
+  --popover-foreground: var(--foreground);
+  --primary: light-dark(var(--tom-900), var(--tom-200));
+  --primary-foreground: light-dark(var(--tom-50), var(--tom-900));
+  --secondary: light-dark(var(--tom-200), var(--tom-800));
+  --secondary-foreground: light-dark(var(--tom-900), var(--tom-50));
+  --muted: light-dark(var(--tom-50), color-mix(in oklab, var(--tom-800) 50%, var(--tom-900)));
+  --muted-foreground: light-dark(var(--tom-500), var(--tom-400));
+  --accent: light-dark(var(--tom-100), var(--tom-800));
+  --accent-foreground: light-dark(var(--tom-900), var(--tom-50));
+  --border: light-dark(var(--tom-200), var(--tom-800));
+  --input: light-dark(var(--tom-200), var(--tom-700));
+  --ring: light-dark(var(--tom-400), var(--tom-500));
+  --sidenav: light-dark(var(--tom-50), var(--tom-900));
+  --sidenav-foreground: var(--foreground);
+  --sidenav-accent: light-dark(var(--tom-200), var(--tom-800));
+  --sidenav-accent-foreground: light-dark(var(--tom-900), var(--tom-50));
+  --sidenav-border: light-dark(var(--tom-200), var(--tom-800));
+  --sidenav-ring: light-dark(var(--tom-400), var(--tom-500));
+}
+
+/* Cor de destaque. No tema claro usa o primeiro passo, a partir do 600, com contraste de 4,5:1
+   com o branco. No escuro usa o 400 com texto 950. */
+[data-cor=red] { --cor-claro: var(--color-red-600); --cor-escuro: var(--color-red-400); --cor-fundo: var(--color-red-950); --amostra: var(--color-red-500); }
+[data-cor=orange] { --cor-claro: var(--color-orange-700); --cor-escuro: var(--color-orange-400); --cor-fundo: var(--color-orange-950); --amostra: var(--color-orange-500); }
+[data-cor=amber] { --cor-claro: var(--color-amber-700); --cor-escuro: var(--color-amber-400); --cor-fundo: var(--color-amber-950); --amostra: var(--color-amber-500); }
+[data-cor=yellow] { --cor-claro: var(--color-yellow-700); --cor-escuro: var(--color-yellow-400); --cor-fundo: var(--color-yellow-950); --amostra: var(--color-yellow-500); }
+[data-cor=lime] { --cor-claro: var(--color-lime-700); --cor-escuro: var(--color-lime-400); --cor-fundo: var(--color-lime-950); --amostra: var(--color-lime-500); }
+[data-cor=green] { --cor-claro: var(--color-green-700); --cor-escuro: var(--color-green-400); --cor-fundo: var(--color-green-950); --amostra: var(--color-green-500); }
+[data-cor=emerald] { --cor-claro: var(--color-emerald-700); --cor-escuro: var(--color-emerald-400); --cor-fundo: var(--color-emerald-950); --amostra: var(--color-emerald-500); }
+[data-cor=teal] { --cor-claro: var(--color-teal-700); --cor-escuro: var(--color-teal-400); --cor-fundo: var(--color-teal-950); --amostra: var(--color-teal-500); }
+[data-cor=cyan] { --cor-claro: var(--color-cyan-700); --cor-escuro: var(--color-cyan-400); --cor-fundo: var(--color-cyan-950); --amostra: var(--color-cyan-500); }
+[data-cor=sky] { --cor-claro: var(--color-sky-700); --cor-escuro: var(--color-sky-400); --cor-fundo: var(--color-sky-950); --amostra: var(--color-sky-500); }
+[data-cor=blue] { --cor-claro: var(--color-blue-600); --cor-escuro: var(--color-blue-400); --cor-fundo: var(--color-blue-950); --amostra: var(--color-blue-500); }
+[data-cor=indigo] { --cor-claro: var(--color-indigo-600); --cor-escuro: var(--color-indigo-400); --cor-fundo: var(--color-indigo-950); --amostra: var(--color-indigo-500); }
+[data-cor=violet] { --cor-claro: var(--color-violet-600); --cor-escuro: var(--color-violet-400); --cor-fundo: var(--color-violet-950); --amostra: var(--color-violet-500); }
+[data-cor=purple] { --cor-claro: var(--color-purple-600); --cor-escuro: var(--color-purple-400); --cor-fundo: var(--color-purple-950); --amostra: var(--color-purple-500); }
+[data-cor=fuchsia] { --cor-claro: var(--color-fuchsia-600); --cor-escuro: var(--color-fuchsia-400); --cor-fundo: var(--color-fuchsia-950); --amostra: var(--color-fuchsia-500); }
+[data-cor=pink] { --cor-claro: var(--color-pink-600); --cor-escuro: var(--color-pink-400); --cor-fundo: var(--color-pink-950); --amostra: var(--color-pink-500); }
+[data-cor=rose] { --cor-claro: var(--color-rose-600); --cor-escuro: var(--color-rose-400); --cor-fundo: var(--color-rose-950); --amostra: var(--color-rose-500); }
+[data-cor=nenhuma] { --amostra: var(--tom-500); }
+[data-cor]:not([data-cor=nenhuma]) {
+  --primary: light-dark(var(--cor-claro), var(--cor-escuro));
+  --primary-foreground: light-dark(white, var(--cor-fundo));
+  --ring: var(--primary);
+  --info: var(--primary);
+  --accent: light-dark(color-mix(in oklab, var(--cor-claro) 10%, white), color-mix(in oklab, var(--cor-escuro) 18%, var(--tom-950)));
+  --sidenav-ring: var(--primary);
+  --sidenav-accent: var(--accent);
+}
+
+@theme inline {
+  --spacing-bottom__nav__height: var(--bottom__nav__height);
+  --breakpoint-3xl: 1600px;
+  --breakpoint-4xl: 2000px;
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-light: var(--destructive-light);
+  --color-destructive-dark: var(--destructive-dark);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-primary: var(--chart-primary);
+  --color-chart-muted: var(--chart-muted);
+  --color-chart-grid: var(--chart-grid);
+  --color-sidenav: var(--sidenav);
+  --color-sidenav-foreground: var(--sidenav-foreground);
+  --color-sidenav-primary: var(--sidenav-primary);
+  --color-sidenav-primary-foreground: var(--sidenav-primary-foreground);
+  --color-sidenav-accent: var(--sidenav-accent);
+  --color-sidenav-accent-foreground: var(--sidenav-accent-foreground);
+  --color-sidenav-border: var(--sidenav-border);
+  --color-sidenav-ring: var(--sidenav-ring);
+  --color-selection: var(--selection);
+  --color-selection-foreground: var(--selection-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-light: var(--success-light);
+  --color-success-dark: var(--success-dark);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-light: var(--warning-light);
+  --color-warning-dark: var(--warning-dark);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-light: var(--info-light);
+  --color-info-dark: var(--info-dark);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html, body, #main { height: 100%; overflow: hidden; }
+  body { @apply bg-background text-foreground; }
+
+  /* Barras de scroll estreitas, com a cor do tom base. A margem transparente deixa 4 px visíveis
+     em 8 px clicáveis. Não juntar `scrollbar-width` nem `scrollbar-color`: no WebView2, anulam
+     estas regras. */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    min-width: 32px;
+    min-height: 32px;
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--muted-foreground) 50%, transparent) content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { border-width: 1px; background-color: var(--muted-foreground); }
+  ::-webkit-scrollbar-thumb:active { border-width: 1px; background-color: var(--primary); }
+}
+
+/* Usado pela sidebar do rust/ui. */
+@utility scrollbar__on_hover {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { width: 0; }
+}
